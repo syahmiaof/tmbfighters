@@ -1551,7 +1551,11 @@ async function adminPage(session) {
           </td>
           <td class="cell-actions" data-label="Tindakan">
             <div class="action-btns-group">
-              <button class="action-btn action-btn-status ${isDiterima ? 'is-accepted' : 'is-review'}" data-action="toggle-status" data-id="${row.id}" type="button" title="${isDiterima ? 'Ubah status ke Semakan' : 'Sahkan pendaftaran peserta'}">${isDiterima ? 'Semakan' : 'Sahkan'}</button>
+              ${
+                !isDiterima
+                  ? `<button class="action-btn action-btn-status is-review" data-action="toggle-status" data-id="${row.id}" type="button" title="Sahkan pendaftaran peserta">Sahkan</button>`
+                  : ''
+              }
               <button class="action-btn action-btn-icon action-btn-view" data-action="view" data-id="${row.id}" type="button" title="Lihat butiran" aria-label="Lihat ${row.full_name}">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
               </button>

@@ -1551,6 +1551,9 @@ select option {
   align-items: center;
   justify-content: center;
 }
+.filter-count-badge[hidden] {
+  display: none !important;
+}
 
 .admin-shell {
   padding-bottom: 96px;
