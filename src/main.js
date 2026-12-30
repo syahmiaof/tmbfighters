@@ -56,6 +56,7 @@ export function brandHeader(activePage = 'home') {
     <nav aria-label="Navigasi utama">
       <a class="nav-link ${activePage === 'home' ? 'active' : ''}" href="/">Homepage</a>
       <a class="nav-link ${activePage === 'daftar' ? 'active' : ''}" href="/daftar/">Daftar</a>
+      <a class="nav-link ${activePage === 'ahli' ? 'active' : ''}" href="/ahli/">Ahli</a>
       <a class="nav-link ${activePage === 'ajk' ? 'active' : ''}" href="/ajk/">AJK</a>
       <a class="nav-link ${activePage === 'login' ? 'active' : ''}" href="/login/">Login</a>
     </nav>
@@ -107,7 +108,7 @@ export async function registrationPage() {
             <p class="intro">Disini tempat untuk kita bina disiplin dan asah keberanian. Sertai barisan atlet rasmi TMB Fighters hari ini.</p>
             <div class="hero-cta-row">
               <a class="button button-red hero-cta" href="/daftar/">MULA PENDAFTARAN <span aria-hidden="true">→</span></a>
-              <a class="outline-link hero-secondary-cta" href="#senarai-peserta">Semak Senarai Atlet</a>
+              <a class="outline-link hero-secondary-cta" href="/ahli/">Lihat Senarai Ahli</a>
             </div>
           </div>
 
@@ -243,51 +244,10 @@ export async function registrationPage() {
             </ul>
             <div class="poster-cta-actions">
               <a class="button button-red" href="/daftar/">ISI BORANG PENDAFTARAN <span aria-hidden="true">→</span></a>
-              <a class="outline-link" href="/ajk/">Lihat Carta AJK</a>
+              <a class="outline-link" href="/ahli/">Lihat Senarai Ahli</a>
+              <a class="outline-link" href="/ajk/">Carta AJK</a>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- PUBLIC REGISTRATION TRACKER SECTION -->
-      <section class="tracker-section" id="senarai-peserta">
-        <div class="tracker-header">
-          <div>
-            <div class="eyebrow"><span></span> SEMAKAN PENDAFTARAN AWAM</div>
-            <h2>SENARAI ATLET TELAH MENDAFTAR</h2>
-            <p class="tracker-subtitle">Pelajar yang telah submit borang boleh semak status pendaftaran di bawah. Hanya nama, program &amp; semester dipaparkan demi privasi data.</p>
-          </div>
-          <div class="tracker-badge">
-            <span class="badge-dot"></span>
-            <span id="tracker-count-badge">Memuatkan...</span>
-          </div>
-        </div>
-        <div class="tracker-search-bar">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="tracker-search-input" type="search" placeholder="Cari nama anda atau program (cth: Amirul, DFK, SLR, ITW)..." aria-label="Cari nama atau program" />
-        </div>
-        <div class="tracker-table-wrap">
-          <table class="tracker-table">
-            <thead>
-              <tr>
-                <th style="width: 48px;">No.</th>
-                <th>Nama Atlet</th>
-                <th>Program &amp; Semester</th>
-                <th>Tarikh Daftar</th>
-                <th style="text-align: right;">Status</th>
-              </tr>
-            </thead>
-            <tbody id="tracker-table-body">
-              <tr><td colspan="5" style="text-align:center; padding: 24px; color: #888;">Memuatkan senarai peserta...</td></tr>
-            </tbody>
-          </table>
-          <div id="tracker-empty" class="tracker-empty" hidden>
-            Tiada nama sepadan dijumpai. Pastikan ejaan nama atau program betul.
-          </div>
-        </div>
-        <div class="tracker-footer">
-          <span id="tracker-visible-note">Memuatkan rekod...</span>
-          <a class="tracker-register-link" href="/daftar/">Belum mendaftar? Isi borang sekarang →</a>
         </div>
       </section>
     </main>
@@ -331,10 +291,90 @@ export async function registrationPage() {
           }))
         : [];
 
-    setupTracker(publicList);
     startLiveToast(publicList);
   } catch (err) {
-    console.warn('Error loading tracker from database:', err);
+    console.warn('Error loading live toast from database:', err);
+  }
+}
+
+// ==========================================
+// VIEW 1C: DEDICATED AHLI PAGE ('/ahli/')
+// ==========================================
+export async function ahliPage() {
+  stopLiveToast();
+  if (typewriterTimer) clearTimeout(typewriterTimer);
+  window.scrollTo(0, 0);
+
+  app.innerHTML = `
+    ${brandHeader('ahli')}
+    <main class="page-shell daftar-page-shell">
+      <div class="daftar-page-header">
+        <a class="daftar-back-link" href="/">← Kembali ke Homepage</a>
+        <div class="eyebrow"><span></span> TMB FIGHTERS · AHLI BERDAFTAR</div>
+        <h1>Senarai Ahli TMB Fighters</h1>
+        <p class="daftar-page-sub">
+          Semak status pendaftaran atlet Kelab Pencak Silat TVETMARA Besut. Hanya nama, program &amp; semester dipaparkan demi privasi data.
+        </p>
+      </div>
+
+      <section class="tracker-section" id="senarai-peserta" style="margin-top: 0;">
+        <div class="tracker-header">
+          <div>
+            <div class="eyebrow"><span></span> SEMAKAN PENDAFTARAN AWAM</div>
+            <h2>SENARAI ATLET TELAH MENDAFTAR</h2>
+          </div>
+          <div class="tracker-badge">
+            <span class="badge-dot"></span>
+            <span id="tracker-count-badge">Memuatkan...</span>
+          </div>
+        </div>
+        <div class="tracker-search-bar">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="tracker-search-input" type="search" placeholder="Cari nama anda atau program (cth: Amirul, DFK, SLR, ITW)..." aria-label="Cari nama atau program" />
+        </div>
+        <div class="tracker-table-wrap">
+          <table class="tracker-table">
+            <thead>
+              <tr>
+                <th style="width: 48px;">No.</th>
+                <th>Nama Atlet</th>
+                <th>Program &amp; Semester</th>
+                <th>Tarikh Daftar</th>
+                <th style="text-align: right;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-table-body">
+              <tr><td colspan="5" style="text-align:center; padding: 24px; color: #888;">Memuatkan senarai ahli...</td></tr>
+            </tbody>
+          </table>
+          <div id="tracker-empty" class="tracker-empty" hidden>
+            Tiada nama sepadan dijumpai. Pastikan ejaan nama atau program betul.
+          </div>
+        </div>
+        <div class="tracker-footer">
+          <span id="tracker-visible-note">Memuatkan rekod...</span>
+          <a class="tracker-register-link" href="/daftar/">Belum mendaftar? Isi borang sekarang →</a>
+        </div>
+      </section>
+    </main>
+    ${siteFooter()}
+  `;
+
+  try {
+    const { members, error } = await getPublicRegisteredMembers();
+    const publicList =
+      !error && Array.isArray(members)
+        ? members.map(m => ({
+            id: m.id,
+            name: m.full_name,
+            program: m.program,
+            registeredAt: m.created_at || null,
+            status: m.status || 'Semakan',
+          }))
+        : [];
+    setupTracker(publicList);
+  } catch (err) {
+    console.warn('Error loading ahli list from database:', err);
     setupTracker([]);
   }
 }
@@ -924,7 +964,7 @@ function showSuccess({ fullName, matricNumber }) {
           <span class="wa-symbol">◉</span> SERTAI GROUP WHATSAPP <span aria-hidden="true">↗</span>
         </a>
         <div class="success-actions">
-          <a class="back-link" href="/#senarai-peserta">← Lihat nama dalam senarai peserta berdaftar</a>
+          <a class="back-link" href="/ahli/">← Lihat nama dalam senarai ahli berdaftar</a>
         </div>
       </div>
     </main>
@@ -2253,6 +2293,8 @@ export async function handleRouting() {
     }
   } else if (currentPath === '/daftar' || currentPath === '/daftar/' || currentPath.startsWith('/daftar/')) {
     daftarPage();
+  } else if (currentPath === '/ahli' || currentPath === '/ahli/' || currentPath.startsWith('/ahli/')) {
+    ahliPage();
   } else if (currentPath === '/ajk' || currentPath === '/ajk/' || currentPath.startsWith('/ajk/')) {
     ajkPage();
   } else if (currentPath === '/login' || currentPath.startsWith('/login/')) {
@@ -2260,6 +2302,9 @@ export async function handleRouting() {
   } else if (window.location.hash === '#borang') {
     history.replaceState(null, '', '/daftar/');
     daftarPage();
+  } else if (window.location.hash === '#senarai-peserta') {
+    history.replaceState(null, '', '/ahli/');
+    ahliPage();
   } else {
     registrationPage();
   }
