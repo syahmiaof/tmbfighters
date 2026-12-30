@@ -215,41 +215,6 @@ export async function registrationPage() {
           </article>
         </div>
       </section>
-
-      <!-- POSTER RASMI AYUH SERTAI KAMI & CTA PENDAFTARAN -->
-      <section class="poster-cta-section" id="poster-rasmi" aria-labelledby="poster-heading">
-        <div class="poster-cta-grid">
-          <figure class="poster-frame">
-            <img src="/poster-ayuh-sertai.webp" alt="Poster Rasmi Ayuh Sertai Kami — Kelab Pencak Silat TVETMARA Besut (TMB Fighters)" width="864" height="1152" loading="lazy" />
-          </figure>
-          <div class="poster-cta-content">
-            <div class="eyebrow"><span></span> PENGAMBILAN AHLI BAHARU</div>
-            <h2 id="poster-heading">Ayuh Sertai Barisan Atlet TMB Fighters</h2>
-            <p class="poster-cta-lead">
-              Tiada pengalaman silat? Tiada masalah. Latihan dibimbing secara sistematik dari asas hingga ke peringkat kejohanan oleh jurulatih bertauliah.
-            </p>
-            <ul class="poster-highlights">
-              <li>
-                <span class="hl-label">Jadual Latihan</span>
-                <strong>Isnin &amp; Rabu · 9:00 – 11:00 Malam</strong>
-              </li>
-              <li>
-                <span class="hl-label">Yuran Keahlian</span>
-                <strong>RM10 Sebulan · Terbuka Semua Pelajar</strong>
-              </li>
-              <li>
-                <span class="hl-label">Naungan Rasmi</span>
-                <strong>Pertubuhan Silat Seni Gayong Malaysia (PSSGM)</strong>
-              </li>
-            </ul>
-            <div class="poster-cta-actions">
-              <a class="button button-red" href="/daftar/">ISI BORANG PENDAFTARAN <span aria-hidden="true">→</span></a>
-              <a class="outline-link" href="/ahli/">Lihat Senarai Ahli</a>
-              <a class="outline-link" href="/ajk/">Carta AJK</a>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- LIVE SOCIAL PROOF TOAST POPUP (BOTTOM-LEFT) -->
