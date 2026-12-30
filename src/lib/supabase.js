@@ -293,19 +293,42 @@ export async function loginAdmin(username, password) {
 }
 
 /**
- * Athlete authentication using Student Matric Number
- * Currently locked for new intake period: Access will open next semester.
+ * Athlete authentication using Malaysian IC Number (12 digits, with or without dashes)
+ * Default password: tmbfighters1234
  */
-export async function loginAthlete(matricNumber, password) {
-  return {
-    session: null,
-    user: null,
-    error: new Error('Akses portal atlet akan dibuka semester depan.'),
-  };
+export async function loginAthlete(icInput, password) {
+  try {
+    const digits = String(icInput || '').replace(/\D/g, '');
+    if (digits.length !== 12) {
+      return {
+        session: null,
+        user: null,
+        error: new Error('Sila masukkan 12 digit No. Kad Pengenalan (IC) yang sah.'),
+      };
+    }
+
+    const email = `${digits}@atlet.tmbfighters.com`;
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) {
+      return {
+        session: null,
+        user: null,
+        error: new Error('No. Kad Pengenalan atau kata laluan tidak sah. Sila semak semula.'),
+      };
+    }
+
+    return { session: data.session, user: data.user, error: null };
+  } catch (err) {
+    return { session: null, user: null, error: err };
+  }
 }
 
 /**
- * Fetch profile and payment history for the authenticated athlete
+ * Fetch profile, payment history, and attendance history for the authenticated athlete
  */
 export async function getAthleteProfile(userId) {
   try {
@@ -337,19 +360,27 @@ export async function getAthleteProfile(userId) {
       }
     }
 
-    // Fetch payments (DO NOT filter by user_id column; payments table links via athlete_id / RLS)
+    // Fetch payments (RLS filters to authenticated athlete)
     const { data: payments, error: paymentsErr } = await supabase
       .from('payments')
       .select('*')
       .order('created_at', { ascending: false });
 
+    // Fetch attendance (RLS filters to authenticated athlete)
+    const { data: attendance, error: attendanceErr } = await supabase
+      .from('attendance')
+      .select('*')
+      .order('session_date', { ascending: false });
+
+    const firstErr = memberErr || paymentsErr || attendanceErr;
     return {
       member,
       payments: payments || [],
-      error: memberErr || paymentsErr ? new Error((memberErr || paymentsErr).message) : null,
+      attendance: attendance || [],
+      error: firstErr ? new Error(firstErr.message) : null,
     };
   } catch (err) {
-    return { member: null, payments: [], error: err };
+    return { member: null, payments: [], attendance: [], error: err };
   }
 }
 
@@ -425,26 +456,107 @@ export async function uploadAthletePhoto(userId, file) {
 }
 
 /**
- * Query full member list and payments for the admin dashboard
+ * Query full member list, payments, and attendance for the admin dashboard
  */
 export async function getAdminDashboardData() {
   try {
-    const { data: members, error: membersErr } = await supabase
-      .from('members')
-      .select('*')
-      .order('created_at', { ascending: false });
+    const [membersRes, paymentsRes, attendanceRes] = await Promise.all([
+      supabase.from('members').select('*').order('created_at', { ascending: false }),
+      supabase.from('payments').select('*').order('created_at', { ascending: false }),
+      supabase.from('attendance').select('*').order('session_date', { ascending: false }),
+    ]);
 
-    const { data: payments, error: paymentsErr } = await supabase
-      .from('payments')
-      .select('*');
-
+    const firstErr = membersRes.error || paymentsRes.error || attendanceRes.error;
     return {
-      members: members || [],
-      payments: payments || [],
-      error: membersErr || paymentsErr ? new Error((membersErr || paymentsErr).message) : null,
+      members: membersRes.data || [],
+      payments: paymentsRes.data || [],
+      attendance: attendanceRes.data || [],
+      error: firstErr ? new Error(firstErr.message) : null,
     };
   } catch (err) {
-    return { members: [], payments: [], error: err };
+    return { members: [], payments: [], attendance: [], error: err };
+  }
+}
+
+/**
+ * Upsert monthly fee payment record (Admin action)
+ */
+export async function upsertMonthlyFee({ athleteId, matricNumber, period, amount = 10, status = 'Selesai' }) {
+  try {
+    const nowIso = new Date().toISOString();
+    const matric = normalizeMatricNumber(matricNumber) || 'TMB';
+    const payload = {
+      athlete_id: athleteId,
+      matric_number: matric,
+      member_id: matric,
+      period,
+      amount,
+      status,
+      paid_at: status === 'Selesai' ? nowIso : null,
+      updated_at: nowIso,
+    };
+
+    const { data, error } = await supabase
+      .from('payments')
+      .upsert(payload, { onConflict: 'athlete_id,period' })
+      .select()
+      .single();
+
+    return { data, error };
+  } catch (err) {
+    return { data: null, error: err };
+  }
+}
+
+/**
+ * Upsert single attendance record for an Isnin / Rabu training session (Admin action)
+ */
+export async function upsertAttendanceRecord({ athleteId, sessionDate, dayName, status = 'Hadir', notes = '' }) {
+  try {
+    const payload = {
+      athlete_id: athleteId,
+      session_date: sessionDate,
+      day_name: dayName,
+      status,
+      notes,
+      updated_at: new Date().toISOString(),
+    };
+
+    const { data, error } = await supabase
+      .from('attendance')
+      .upsert(payload, { onConflict: 'athlete_id,session_date' })
+      .select()
+      .single();
+
+    return { data, error };
+  } catch (err) {
+    return { data: null, error: err };
+  }
+}
+
+/**
+ * Bulk upsert attendance records for a training session (Admin action)
+ */
+export async function bulkMarkAttendance(records) {
+  try {
+    const nowIso = new Date().toISOString();
+    const payload = records.map(r => ({
+      athlete_id: r.athleteId,
+      session_date: r.sessionDate,
+      day_name: r.dayName,
+      status: r.status || 'Hadir',
+      notes: r.notes || '',
+      updated_at: nowIso,
+    }));
+
+    const { data, error } = await supabase
+      .from('attendance')
+      .upsert(payload, { onConflict: 'athlete_id,session_date' })
+      .select();
+
+    return { data: data || [], error };
+  } catch (err) {
+    return { data: [], error: err };
   }
 }
 

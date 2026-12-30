@@ -7,6 +7,9 @@ import {
   getAthleteProfile,
   uploadAthletePhoto,
   getAdminDashboardData,
+  upsertMonthlyFee,
+  upsertAttendanceRecord,
+  bulkMarkAttendance,
   updateMemberRecord,
   deleteMemberRecord,
   formatProgramSemester,
@@ -1100,17 +1103,15 @@ function loginChoicePage() {
           </div>
           <a class="button button-red access-link" href="/admin/login/">LOGIN ADMIN <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="access-card is-locked" aria-disabled="true">
+        <article class="access-card">
           <span class="access-icon athlete" aria-hidden="true">
             <svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="5"/><path d="M6 27c.7-6 4.4-9 10-9s9.3 3 10 9H6Z"/><path d="m21 23 2.5 2.5L28 21"/></svg>
           </span>
           <div class="access-card-text">
             <h2>Atlet</h2>
-            <p class="access-card-notice">Akses akan dibuka semester depan</p>
+            <p class="access-card-notice" style="color: #9ca3af;">Semak kehadiran &amp; yuran bulanan</p>
           </div>
-          <button class="access-button-locked" type="button" disabled aria-disabled="true">
-            <span aria-hidden="true">🔒</span> AKSES DIBUKA SEMESTER DEPAN
-          </button>
+          <a class="button button-red access-link" href="/atlet/login/">LOGIN ATLET <span aria-hidden="true">↗</span></a>
         </article>
       </section>
       <a class="login-home access-home" href="/">← Kembali ke Homepage</a>
@@ -1240,7 +1241,21 @@ async function adminPage(session) {
           </div>
         </article>
       </section>
-      <section class="registrations-panel">
+
+      <!-- ADMIN MODULE TABS -->
+      <nav class="admin-module-tabs" role="tablist" aria-label="Modul Pengurusan Admin">
+        <button class="admin-tab-btn is-active" type="button" role="tab" aria-selected="true" data-admin-tab="peserta">
+          Senarai Peserta
+        </button>
+        <button class="admin-tab-btn" type="button" role="tab" aria-selected="false" data-admin-tab="yuran">
+          Yuran Bulanan
+        </button>
+        <button class="admin-tab-btn" type="button" role="tab" aria-selected="false" data-admin-tab="kehadiran">
+          Kehadiran (Isnin &amp; Rabu)
+        </button>
+      </nav>
+
+      <section class="registrations-panel" id="panel-peserta" data-admin-panel="peserta">
         <div class="panel-heading">
           <div>
             <h2>Senarai peserta</h2>
@@ -1347,6 +1362,101 @@ async function adminPage(session) {
           <span><b id="visible-count">0</b> rekod dipaparkan</span>
         </div>
       </section>
+
+      <!-- MODULE 2: REKOD YURAN BULANAN -->
+      <section class="registrations-panel admin-subpanel" id="panel-yuran" data-admin-panel="yuran" hidden>
+        <div class="panel-heading">
+          <div>
+            <h2>Rekod Yuran Bulanan</h2>
+            <p id="fee-summary-text">Memuatkan rekod yuran...</p>
+          </div>
+          <div class="admin-inline-controls">
+            <label class="filter-select">
+              <span class="sr-only">Pilih bulan yuran</span>
+              <select id="fee-period-select"></select>
+            </label>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="filters-primary">
+            <label class="search-field">
+              <span aria-hidden="true">⌕</span>
+              <input id="fee-search" type="search" placeholder="Cari nama atau no. matrik atlet..." aria-label="Cari atlet untuk yuran" />
+            </label>
+            <label class="filter-select">
+              <span class="sr-only">Tapis status bayaran</span>
+              <select id="fee-status-filter">
+                <option value="">Semua status</option>
+                <option value="Selesai">Sudah Bayar</option>
+                <option value="Belum Bayar">Belum Bayar</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="table-wrap table-wrap-minimal">
+          <table class="participants-table-minimal">
+            <thead>
+              <tr>
+                <th>Peserta</th>
+                <th>Jumlah</th>
+                <th>Status</th>
+                <th>Tarikh Bayar</th>
+                <th style="text-align: right;">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="fee-rows">
+              <tr><td colspan="5" style="text-align:center; padding: 30px;">Memuatkan senarai yuran...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODULE 3: REKOD KEHADIRAN (ISNIN & RABU) -->
+      <section class="registrations-panel admin-subpanel" id="panel-kehadiran" data-admin-panel="kehadiran" hidden>
+        <div class="panel-heading">
+          <div>
+            <h2>Rekod Kehadiran Latihan</h2>
+            <p id="attendance-summary-text">Latihan rasmi setiap hari Isnin &amp; Rabu (9:00 – 11:00 Malam)</p>
+          </div>
+          <div class="admin-inline-controls">
+            <label class="filter-select">
+              <span class="sr-only">Pilih tarikh latihan Isnin atau Rabu</span>
+              <select id="attendance-date-select"></select>
+            </label>
+            <button id="attendance-mark-all-btn" class="action-btn action-btn-status is-review" type="button">
+              ✓ Tanda Semua Hadir
+            </button>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="filters-primary">
+            <label class="search-field">
+              <span aria-hidden="true">⌕</span>
+              <input id="attendance-search" type="search" placeholder="Cari nama atau no. matrik atlet..." aria-label="Cari atlet untuk kehadiran" />
+            </label>
+            <div class="attendance-stats-pills" id="attendance-pills">
+              <span class="att-pill is-present">Hadir: 0</span>
+              <span class="att-pill is-excused">Cuti: 0</span>
+              <span class="att-pill is-absent">Tidak Hadir: 0</span>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap table-wrap-minimal">
+          <table class="participants-table-minimal">
+            <thead>
+              <tr>
+                <th>Peserta</th>
+                <th>Status Semasa</th>
+                <th style="text-align: right;">Tanda Kehadiran</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-rows">
+              <tr><td colspan="3" style="text-align:center; padding: 30px;">Memuatkan senarai kehadiran...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <p class="admin-back"><a href="/">← Kembali ke homepage</a></p>
     </main>
     <dialog id="participant-dialog" class="participant-dialog">
@@ -1364,10 +1474,12 @@ async function adminPage(session) {
   // Fetch live dashboard data from Supabase
   let members = [];
   let payments = [];
+  let attendanceList = [];
   try {
     const data = await getAdminDashboardData();
     members = data.members || [];
     payments = data.payments || [];
+    attendanceList = data.attendance || [];
   } catch (err) {
     console.error('Failed to load dashboard data:', err);
   }
@@ -1615,6 +1727,357 @@ async function adminPage(session) {
   });
 
   document.querySelector('#export-button')?.addEventListener('click', () => exportAdminCsv(members));
+
+  // ---- ADMIN MODULE TAB SWITCHING ----
+  const tabButtons = document.querySelectorAll('[data-admin-tab]');
+  const tabPanels = document.querySelectorAll('[data-admin-panel]');
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.adminTab;
+      tabButtons.forEach(b => {
+        const active = b.dataset.adminTab === target;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      tabPanels.forEach(p => {
+        p.hidden = p.dataset.adminPanel !== target;
+      });
+      if (target === 'yuran') renderFeeTable();
+      if (target === 'kehadiran') renderAttendanceTable();
+    });
+  });
+
+  // ---- MODULE 2: MONTHLY FEE MANAGER ----
+  const malayMonths = [
+    'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+    'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember',
+  ];
+  const buildFeePeriods = () => {
+    const now = new Date();
+    const list = [];
+    for (let offset = -2; offset <= 10; offset++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+      list.push(`${malayMonths[d.getMonth()]} ${d.getFullYear()}`);
+    }
+    return list;
+  };
+  const feePeriodSelect = document.querySelector('#fee-period-select');
+  const feeSearchInput = document.querySelector('#fee-search');
+  const feeStatusFilter = document.querySelector('#fee-status-filter');
+  const feeTbody = document.querySelector('#fee-rows');
+  const feeSummaryEl = document.querySelector('#fee-summary-text');
+
+  const feePeriods = buildFeePeriods();
+  const currentMonthLabel = `${malayMonths[new Date().getMonth()]} ${new Date().getFullYear()}`;
+  if (feePeriodSelect) {
+    feePeriodSelect.innerHTML = feePeriods
+      .map(p => `<option value="${p}" ${p === currentMonthLabel ? 'selected' : ''}>${p}</option>`)
+      .join('');
+  }
+
+  const renderFeeTable = () => {
+    if (!feeTbody) return;
+    const period = feePeriodSelect?.value || currentMonthLabel;
+    const q = (feeSearchInput?.value || '').trim().toLowerCase();
+    const statusFilter = feeStatusFilter?.value || '';
+
+    const paymentMap = new Map();
+    payments
+      .filter(p => p.period === period)
+      .forEach(p => paymentMap.set(String(p.athlete_id), p));
+
+    let paidCount = 0;
+    let totalCollected = 0;
+    members.forEach(m => {
+      const rec = paymentMap.get(String(m.id));
+      if (rec?.status === 'Selesai') {
+        paidCount += 1;
+        totalCollected += Number(rec.amount || 10);
+      }
+    });
+    if (feeSummaryEl) {
+      feeSummaryEl.textContent = `${period} · ${paidCount}/${members.length} atlet sudah bayar (RM ${totalCollected.toFixed(2)})`;
+    }
+
+    const filtered = members.filter(m => {
+      const rec = paymentMap.get(String(m.id));
+      const isPaid = rec?.status === 'Selesai';
+      const matchesQ =
+        !q ||
+        `${m.full_name || ''} ${m.matric_number || ''} ${m.program || ''}`.toLowerCase().includes(q);
+      const matchesStatus =
+        !statusFilter ||
+        (statusFilter === 'Selesai' && isPaid) ||
+        (statusFilter === 'Belum Bayar' && !isPaid);
+      return matchesQ && matchesStatus;
+    });
+
+    if (!filtered.length) {
+      feeTbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 28px; color: #8c8986;">Tiada atlet sepadan.</td></tr>`;
+      return;
+    }
+
+    feeTbody.innerHTML = filtered
+      .map(m => {
+        const matric = m.matric_number || m.member_id || '—';
+        const rec = paymentMap.get(String(m.id));
+        const isPaid = rec?.status === 'Selesai';
+        const paidDate = rec?.paid_at ? formatMalayDate(rec.paid_at) : '—';
+        const avatarHtml = m.avatar_url
+          ? `<img class="avatar-img" src="${m.avatar_url}" alt="${m.full_name}" loading="lazy" />`
+          : userPlaceholderSvg;
+
+        return `
+        <tr>
+          <td class="cell-participant">
+            <div class="participant-link" style="cursor: default;">
+              <span class="avatar avatar-placeholder">${avatarHtml}</span>
+              <span class="participant-meta">
+                <strong>${m.full_name}</strong>
+                <small>${matric} · ${m.program || '—'}</small>
+              </span>
+            </div>
+          </td>
+          <td><strong>RM 10.00</strong></td>
+          <td>
+            <span class="status-tag ${isPaid ? 'accepted' : 'review'}">${isPaid ? 'Selesai' : 'Belum Bayar'}</span>
+          </td>
+          <td style="color: #9ca3af;">${paidDate}</td>
+          <td class="cell-actions">
+            <div class="action-btns-group">
+              <button
+                class="action-btn ${isPaid ? 'action-btn-delete' : 'action-btn-status is-review'}"
+                data-fee-toggle="${m.id}"
+                data-fee-matric="${matric}"
+                data-fee-next="${isPaid ? 'Belum Bayar' : 'Selesai'}"
+                type="button"
+              >
+                ${isPaid ? 'Batal Bayar' : '✓ Tanda Bayar'}
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+      })
+      .join('');
+  };
+
+  feePeriodSelect?.addEventListener('change', renderFeeTable);
+  feeSearchInput?.addEventListener('input', renderFeeTable);
+  feeStatusFilter?.addEventListener('change', renderFeeTable);
+
+  feeTbody?.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-fee-toggle]');
+    if (!btn) return;
+    btn.disabled = true;
+    const athleteId = btn.dataset.feeToggle;
+    const matricNumber = btn.dataset.feeMatric;
+    const nextStatus = btn.dataset.feeNext;
+    const period = feePeriodSelect?.value || currentMonthLabel;
+
+    const { data, error } = await upsertMonthlyFee({
+      athleteId,
+      matricNumber,
+      period,
+      amount: 10,
+      status: nextStatus,
+    });
+
+    if (!error && data) {
+      const idx = payments.findIndex(p => String(p.athlete_id) === String(athleteId) && p.period === period);
+      if (idx >= 0) payments[idx] = data;
+      else payments.unshift(data);
+      updateStats();
+      renderFeeTable();
+    } else {
+      alert('Gagal mengemas kini rekod yuran: ' + (error?.message || 'Ralat tidak diketahui'));
+      btn.disabled = false;
+    }
+  });
+
+  // ---- MODULE 3: ATTENDANCE MANAGER (ISNIN & RABU) ----
+  const buildIsninRabuDates = () => {
+    const sessions = [];
+    const today = new Date();
+    // 6 weeks back and 4 weeks forward
+    for (let offset = -42; offset <= 28; offset++) {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+      const dow = d.getDay(); // 1 = Isnin, 3 = Rabu
+      if (dow === 1 || dow === 3) {
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const iso = `${yyyy}-${mm}-${dd}`;
+        const dayName = dow === 1 ? 'Isnin' : 'Rabu';
+        const label = `${dayName}, ${dd} ${malayMonths[d.getMonth()].slice(0, 3)} ${yyyy}`;
+        sessions.push({ iso, dayName, label, diff: Math.abs(offset) });
+      }
+    }
+    return sessions.reverse();
+  };
+
+  const attDateSelect = document.querySelector('#attendance-date-select');
+  const attSearchInput = document.querySelector('#attendance-search');
+  const attTbody = document.querySelector('#attendance-rows');
+  const attPillsEl = document.querySelector('#attendance-pills');
+  const attMarkAllBtn = document.querySelector('#attendance-mark-all-btn');
+
+  const trainingSessions = buildIsninRabuDates();
+  // Default select closest Isnin/Rabu to today
+  const defaultSession =
+    [...trainingSessions].sort((a, b) => a.diff - b.diff)[0] || trainingSessions[0];
+
+  if (attDateSelect) {
+    attDateSelect.innerHTML = trainingSessions
+      .map(
+        s =>
+          `<option value="${s.iso}" data-day="${s.dayName}" ${s.iso === defaultSession?.iso ? 'selected' : ''}>${s.label}</option>`
+      )
+      .join('');
+  }
+
+  const getSelectedSession = () => {
+    const iso = attDateSelect?.value || defaultSession?.iso;
+    return trainingSessions.find(s => s.iso === iso) || defaultSession;
+  };
+
+  const renderAttendanceTable = () => {
+    if (!attTbody) return;
+    const session = getSelectedSession();
+    const q = (attSearchInput?.value || '').trim().toLowerCase();
+
+    const attMap = new Map();
+    attendanceList
+      .filter(a => a.session_date === session.iso)
+      .forEach(a => attMap.set(String(a.athlete_id), a));
+
+    let countHadir = 0;
+    let countCuti = 0;
+    let countTidak = 0;
+    members.forEach(m => {
+      const st = attMap.get(String(m.id))?.status;
+      if (st === 'Hadir') countHadir++;
+      else if (st === 'Cuti') countCuti++;
+      else if (st === 'Tidak Hadir') countTidak++;
+    });
+
+    if (attPillsEl) {
+      attPillsEl.innerHTML = `
+        <span class="att-pill is-present">Hadir: ${countHadir}</span>
+        <span class="att-pill is-excused">Cuti: ${countCuti}</span>
+        <span class="att-pill is-absent">Tidak Hadir: ${countTidak}</span>
+      `;
+    }
+
+    const filtered = members.filter(m =>
+      !q || `${m.full_name || ''} ${m.matric_number || ''} ${m.program || ''}`.toLowerCase().includes(q)
+    );
+
+    if (!filtered.length) {
+      attTbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding: 28px; color: #8c8986;">Tiada atlet sepadan.</td></tr>`;
+      return;
+    }
+
+    attTbody.innerHTML = filtered
+      .map(m => {
+        const matric = m.matric_number || m.member_id || '—';
+        const rec = attMap.get(String(m.id));
+        const st = rec?.status || '';
+        const avatarHtml = m.avatar_url
+          ? `<img class="avatar-img" src="${m.avatar_url}" alt="${m.full_name}" loading="lazy" />`
+          : userPlaceholderSvg;
+
+        const badgeClass =
+          st === 'Hadir' ? 'accepted' : st === 'Cuti' ? 'review' : st === 'Tidak Hadir' ? 'rejected' : '';
+        const badgeText = st || 'Belum Ditanda';
+
+        return `
+        <tr>
+          <td class="cell-participant">
+            <div class="participant-link" style="cursor: default;">
+              <span class="avatar avatar-placeholder">${avatarHtml}</span>
+              <span class="participant-meta">
+                <strong>${m.full_name}</strong>
+                <small>${matric} · ${m.program || '—'}</small>
+              </span>
+            </div>
+          </td>
+          <td>
+            <span class="status-tag ${badgeClass}">${badgeText}</span>
+          </td>
+          <td class="cell-actions">
+            <div class="action-btns-group">
+              <button class="action-btn att-choice-btn ${st === 'Hadir' ? 'is-selected-present' : ''}" data-att-id="${m.id}" data-att-status="Hadir" type="button">Hadir</button>
+              <button class="action-btn att-choice-btn ${st === 'Cuti' ? 'is-selected-excused' : ''}" data-att-id="${m.id}" data-att-status="Cuti" type="button">Cuti</button>
+              <button class="action-btn att-choice-btn ${st === 'Tidak Hadir' ? 'is-selected-absent' : ''}" data-att-id="${m.id}" data-att-status="Tidak Hadir" type="button">Tidak Hadir</button>
+            </div>
+          </td>
+        </tr>
+      `;
+      })
+      .join('');
+  };
+
+  attDateSelect?.addEventListener('change', renderAttendanceTable);
+  attSearchInput?.addEventListener('input', renderAttendanceTable);
+
+  attTbody?.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-att-id]');
+    if (!btn) return;
+    btn.disabled = true;
+    const athleteId = btn.dataset.attId;
+    const status = btn.dataset.attStatus;
+    const session = getSelectedSession();
+
+    const { data, error } = await upsertAttendanceRecord({
+      athleteId,
+      sessionDate: session.iso,
+      dayName: session.dayName,
+      status,
+    });
+
+    if (!error && data) {
+      const idx = attendanceList.findIndex(
+        a => String(a.athlete_id) === String(athleteId) && a.session_date === session.iso
+      );
+      if (idx >= 0) attendanceList[idx] = data;
+      else attendanceList.unshift(data);
+      renderAttendanceTable();
+    } else {
+      alert('Gagal menyimpan kehadiran: ' + (error?.message || 'Ralat tidak diketahui'));
+      btn.disabled = false;
+    }
+  });
+
+  attMarkAllBtn?.addEventListener('click', async () => {
+    if (!members.length) return;
+    attMarkAllBtn.disabled = true;
+    attMarkAllBtn.textContent = 'Menyimpan...';
+    const session = getSelectedSession();
+
+    const batch = members.map(m => ({
+      athleteId: m.id,
+      sessionDate: session.iso,
+      dayName: session.dayName,
+      status: 'Hadir',
+    }));
+
+    const { data, error } = await bulkMarkAttendance(batch);
+    if (!error && Array.isArray(data)) {
+      data.forEach(item => {
+        const idx = attendanceList.findIndex(
+          a => String(a.athlete_id) === String(item.athlete_id) && a.session_date === item.session_date
+        );
+        if (idx >= 0) attendanceList[idx] = item;
+        else attendanceList.unshift(item);
+      });
+      renderAttendanceTable();
+    } else {
+      alert('Gagal menanda semua hadir: ' + (error?.message || 'Ralat'));
+    }
+    attMarkAllBtn.disabled = false;
+    attMarkAllBtn.textContent = '✓ Tanda Semua Hadir';
+  });
 
   renderTable();
 }
@@ -1918,27 +2381,58 @@ function athleteLoginPage() {
   app.innerHTML = `
     ${brandHeader('login')}
     <main class="login-shell">
-      <section class="login-card" style="text-align: center;">
-        <div style="margin-bottom: 12px;">
-          <span class="access-lock-badge"><span aria-hidden="true">🔒</span> NOTIS PENGURUSAN</span>
-        </div>
-        <h1 style="margin-bottom: 8px;">Portal atlet</h1>
-        <div style="padding: 24px 20px; background: rgba(234, 179, 8, 0.08); border: 1px solid rgba(234, 179, 8, 0.3); border-radius: 8px; margin: 18px 0 24px; text-align: center;">
-          <p style="margin: 0 0 8px; font-weight: 800; color: #fde047; font-size: 16px; letter-spacing: .02em;">
-            AKSES AKAN DIBUKA SEMESTER DEPAN
-          </p>
-          <p style="margin: 0; color: #c5c2be; font-size: 12px; line-height: 1.6;">
-            Sistem semakan profil dan bayaran yuran ahli sedang dikunci buat masa ini. Akses akan dibuka secara rasmi semester depan kepada semua ahli baharu yang disahkan.
-          </p>
-        </div>
-        <a class="button button-red" style="width: 100%; justify-content: center;" href="/#senarai-peserta">
-          SEMAK STATUS PENDAFTARAN AWAM <span aria-hidden="true">↓</span>
-        </a>
-        <a class="login-home" href="/login/" style="margin-top: 20px; display: inline-block;">← Kembali ke pilihan akaun</a>
+      <section class="login-card">
+        <p class="eyebrow" style="margin-bottom: 6px;">PORTAL ATLET</p>
+        <h1>Log masuk atlet</h1>
+        <p style="margin: 0 0 18px; color: #9ca3af; font-size: 12.5px; line-height: 1.5;">
+          Gunakan No. Kad Pengenalan (IC) anda untuk menyemak rekod kehadiran latihan dan status yuran bulanan.
+        </p>
+        <form id="athlete-login-form">
+          <label for="athlete-ic">NO. KAD PENGENALAN (IC)</label>
+          <input id="athlete-ic" name="ic" type="text" inputmode="numeric" autocomplete="username" placeholder="Contoh: 081020-02-0875 atau 081020020875" required />
+          <label for="athlete-password">KATA LALUAN</label>
+          <div class="password-control">
+            <input id="athlete-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata laluan" required />
+            <button class="password-toggle" type="button" aria-label="Papar kata laluan"></button>
+          </div>
+          <small id="athlete-login-error" class="login-error" aria-live="polite"></small>
+          <button class="button button-red login-submit" type="submit">LOG MASUK <span aria-hidden="true">→</span></button>
+        </form>
+        <a class="login-home" href="/login/" style="margin-top: 18px; display: inline-block;">← Kembali ke pilihan akaun</a>
       </section>
     </main>
     ${siteFooter()}
   `;
+
+  setupPasswordToggle('#athlete-password');
+
+  const form = document.querySelector('#athlete-login-form');
+  const errorEl = document.querySelector('#athlete-login-error');
+  const submitBtn = form?.querySelector('.login-submit');
+
+  form?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const ic = document.querySelector('#athlete-ic')?.value.trim();
+    const password = document.querySelector('#athlete-password')?.value;
+
+    errorEl.textContent = '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'MENGESAHKAN...';
+    }
+
+    const { session, error } = await loginAthlete(ic, password);
+    if (error || !session) {
+      errorEl.textContent = error?.message || 'No. IC atau kata laluan tidak sah.';
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'LOG MASUK <span aria-hidden="true">→</span>';
+      }
+      return;
+    }
+
+    navigateTo('/atlet/');
+  });
 }
 
 // ==========================================
@@ -2004,11 +2498,36 @@ async function athleteAccountPage(authUser) {
         </dl>
       </section>
 
+      <section class="payment-section" id="athlete-attendance-section">
+        <div class="athlete-section-heading">
+          <div>
+            <h2>Rekod kehadiran</h2>
+            <p>Kehadiran latihan rasmi setiap hari Isnin &amp; Rabu.</p>
+          </div>
+          <span class="payment-rate" id="athlete-attendance-rate">0%</span>
+        </div>
+        <div class="attendance-stats-pills" id="athlete-attendance-pills" style="margin-bottom: 14px;">
+          <span class="att-pill is-present">Hadir: 0</span>
+          <span class="att-pill is-excused">Cuti: 0</span>
+          <span class="att-pill is-absent">Tidak Hadir: 0</span>
+        </div>
+        <div class="payment-table-wrap">
+          <table class="payment-table">
+            <thead>
+              <tr><th>Tarikh</th><th>Hari</th><th>Status</th></tr>
+            </thead>
+            <tbody id="athlete-attendance-rows">
+              <tr><td colspan="3" style="text-align: center; padding: 20px;">Memuatkan rekod kehadiran...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="payment-section">
         <div class="athlete-section-heading">
           <div>
-            <h2>Rekod bayaran</h2>
-            <p>Semakan bayaran yuran bulanan kelab silat.</p>
+            <h2>Rekod yuran bulanan</h2>
+            <p>Semakan status bayaran yuran bulanan kelab silat.</p>
           </div>
           <span class="payment-rate">RM10 <small>/ bulan</small></span>
         </div>
@@ -2045,6 +2564,7 @@ async function athleteAccountPage(authUser) {
 
   const member = profileData?.member;
   const payments = profileData?.payments || [];
+  const attendance = profileData?.attendance || [];
 
   const fullName = member?.full_name || authUser?.user_metadata?.name || 'Muhammad Amirul bin Rosli';
   const matricNo =
@@ -2089,6 +2609,42 @@ async function athleteAccountPage(authUser) {
   document.querySelector('#athlete-info-email').textContent = email;
   document.querySelector('#athlete-info-status').textContent = status;
 
+  // Populate attendance
+  const attTbody = document.querySelector('#athlete-attendance-rows');
+  const attRateEl = document.querySelector('#athlete-attendance-rate');
+  const attPillsEl = document.querySelector('#athlete-attendance-pills');
+  const hadirCount = attendance.filter(a => a.status === 'Hadir').length;
+  const cutiCount = attendance.filter(a => a.status === 'Cuti').length;
+  const tidakCount = attendance.filter(a => a.status === 'Tidak Hadir').length;
+  const pct = attendance.length ? Math.round((hadirCount / attendance.length) * 100) : 0;
+
+  if (attRateEl) attRateEl.textContent = `${pct}%`;
+  if (attPillsEl) {
+    attPillsEl.innerHTML = `
+      <span class="att-pill is-present">Hadir: ${hadirCount}</span>
+      <span class="att-pill is-excused">Cuti: ${cutiCount}</span>
+      <span class="att-pill is-absent">Tidak Hadir: ${tidakCount}</span>
+    `;
+  }
+  if (attTbody) {
+    if (attendance.length > 0) {
+      attTbody.innerHTML = attendance
+        .map(a => {
+          const stClass = a.status === 'Hadir' ? 'paid' : a.status === 'Cuti' ? 'excused' : 'absent';
+          return `
+          <tr>
+            <td><strong>${formatMalayDate(a.session_date)}</strong></td>
+            <td>${a.day_name || '—'}</td>
+            <td><span class="payment-status ${stClass}">${a.status}</span></td>
+          </tr>
+        `;
+        })
+        .join('');
+    } else {
+      attTbody.innerHTML = `<tr><td colspan="3" style="text-align: center; padding: 20px; color: #8c8986;">Belum ada rekod kehadiran latihan.</td></tr>`;
+    }
+  }
+
   // Populate payments
   const paymentsTbody = document.querySelector('#athlete-payment-rows');
   if (payments.length > 0) {
@@ -2096,35 +2652,20 @@ async function athleteAccountPage(authUser) {
       .map(p => {
         const amountFormatted = Number(p.amount || 10).toFixed(2);
         const paidDate = p.paid_at
-          ? new Intl.DateTimeFormat('ms-MY', { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' }).format(new Date(p.paid_at))
-          : p.status === 'Selesai'
-          ? '05 Nov 2026'
+          ? formatMalayDate(p.paid_at)
           : '—';
         return `
         <tr>
           <td><strong>${p.period}</strong></td>
           <td>RM${amountFormatted}</td>
-          <td><span class="payment-status ${p.status === 'Selesai' ? 'paid' : ''}">${p.status}</span></td>
+          <td><span class="payment-status ${p.status === 'Selesai' ? 'paid' : 'absent'}">${p.status}</span></td>
           <td>${paidDate}</td>
         </tr>
       `;
       })
       .join('');
   } else {
-    // Fallback default account payments if empty
-    const defaultAccount = getAthleteAccountOverview();
-    paymentsTbody.innerHTML = defaultAccount.payments
-      .map(
-        p => `
-      <tr>
-        <td><strong>${p.period}</strong></td>
-        <td>RM${p.amount.toFixed(2)}</td>
-        <td><span class="payment-status ${p.status === 'Selesai' ? 'paid' : ''}">${p.status}</span></td>
-        <td>${p.paidAt || '—'}</td>
-      </tr>
-    `
-      )
-      .join('');
+    paymentsTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 20px; color: #8c8986;">Belum ada rekod yuran bulanan.</td></tr>`;
   }
 
   // Setup Avatar Upload
