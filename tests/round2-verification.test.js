@@ -104,8 +104,8 @@ assert(
   ansJadual !== null &&
   ansJadual.includes('Isnin & Rabu') &&
   ansJadual.includes('9:00 Malam – 11:00 Malam') &&
-  ansJadual.includes('semester depan'),
-  'FAQ Question 1: Training Schedule (Isnin & Rabu, 9:00 - 11:00 Malam, semester depan)'
+  ansJadual.includes('TVETMARA Besut'),
+  'FAQ Question 1: Training Schedule (Isnin & Rabu, 9:00 - 11:00 Malam, TVETMARA Besut)'
 );
 
 // Test FAQ Question 2: Fees
@@ -360,11 +360,12 @@ assert(
   'Homepage clearly states training schedule: Isnin & Rabu (9:00 - 11:00 Malam)'
 );
 
-// Training commencement: Latihan bermula semester depan
+// Training location & footer social links
 assert(
-  mainJsSource.includes('Latihan bermula semester depan di TVETMARA Besut') ||
-  mainJsSource.includes('Latihan Bermula Sem Depan'),
-  'Homepage clearly states commencement: Latihan bermula semester depan'
+  mainJsSource.includes('Bertempat di TVETMARA Besut.') &&
+  mainJsSource.includes('https://www.tiktok.com/@tmbfighters') &&
+  mainJsSource.includes('tmbfighters@gmail.com'),
+  'Homepage displays active training venue and footer TikTok (@tmbfighters) & email links'
 );
 
 // Homepage contact list: Pn Azila, En Fadhil, Syahmi, and Hud

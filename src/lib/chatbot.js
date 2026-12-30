@@ -10,7 +10,7 @@ export const FAQ_KNOWLEDGE = [
   {
     topic: 'Jadual Latihan',
     keywords: ['jadual', 'waktu', 'bila', 'hari', 'isnin', 'rabu', 'malam', 'pukul berapa', 'jam berapa', 'tarikh', 'masa'],
-    answer: '🕒 **Jadual Latihan TMB Fighters**:\n• Hari: **Isnin & Rabu**\n• Masa: **9:00 Malam – 11:00 Malam**\n• Status: **Latihan rasmi bermula semester depan** bertempat di TVETMARA Besut.'
+    answer: '🕒 **Jadual Latihan TMB Fighters**:\n• Hari: **Isnin & Rabu**\n• Masa: **9:00 Malam – 11:00 Malam**\n• Lokasi: Bertempat di **TVETMARA Besut** (latihan rasmi sedang berjalan).'
   },
   {
     topic: 'Yuran Keahlian',
@@ -379,7 +379,7 @@ Fakta Utama:
 - Kelab: TMB Fighters (Kelab Pencak Silat TVETMARA Besut).
 - Naungan: Pertubuhan Silat Seni Gayong Malaysia (PSSGM) & Exco Sukan MPP TVETMARA Besut.
 - Jurulatih: Coach Syahmi (Muhammad Syahmi bin Ahmad Omar Faizul), Jurulatih Bertauliah.
-- Jadual Latihan: Isnin & Rabu, 9:00 Malam - 11:00 Malam (Bermula semester depan).
+- Jadual Latihan: Isnin & Rabu, 9:00 Malam - 11:00 Malam di TVETMARA Besut (latihan rasmi sedang berjalan).
 - Yuran: RM10 sebulan.
 - Kategori: Silat Seni & Silat Olahraga.
 - Sasaran: 30 peserta awal, namun pendaftaran sentiasa terbuka kepada semua pelajar tanpa sekatan.
