@@ -946,7 +946,7 @@ export function ajkPage() {
             <div class="ajk-card">
               <span class="ajk-card-role-badge">Ketua Unit Logistik dan Peralatan</span>
               <h3 class="ajk-card-name">Mukhlis Daniel bin Maizi</h3>
-              <p class="ajk-card-detail">DFK Sem 2</p>
+              <p class="ajk-card-detail">DFK Sem 4</p>
             </div>
             <div class="ajk-card">
               <span class="ajk-card-role-badge">Ketua Unit Program dan Sains Sukan</span>

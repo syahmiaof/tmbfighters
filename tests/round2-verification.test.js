@@ -444,7 +444,7 @@ const expectedMembers = [
   { tier: 5, role: 'Ketua Unit Latihan dan Teknikal', name: 'Mohamad Hafiy bin Ruslan', designation: 'ITW Sem 2' },
   { tier: 5, role: 'Ketua Unit Hal Ehwal Atlet dan Disiplin', name: 'Muhammad Harees El-Ilmi bin Mohamad Faizal', designation: 'ITW Sem 2' },
   { tier: 5, role: 'Ketua Unit Media dan Publisiti', name: 'Syuhada Adriana binti Yussof', designation: 'SLR Sem 2' },
-  { tier: 5, role: 'Ketua Unit Logistik dan Peralatan', name: 'Mukhlis Daniel bin Maizi', designation: 'DFK Sem 2' },
+  { tier: 5, role: 'Ketua Unit Logistik dan Peralatan', name: 'Mukhlis Daniel bin Maizi', designation: 'DFK Sem 4' },
   { tier: 5, role: 'Ketua Unit Program dan Sains Sukan', name: 'Nazmi Zaqwan bin Zainudin', designation: 'DFK Sem 4' },
   { tier: 5, role: 'Ketua Unit IT dan Data', name: 'Putera Nor Syahmi Aqmal bin Mohd Yahaya', designation: 'DFK Sem 2' }
 ];
