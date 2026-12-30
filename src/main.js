@@ -1073,17 +1073,6 @@ export function ajkPage() {
           </div>
         </div>
       </div>
-
-      <!-- Join CTA Section -->
-      <div style="margin-top: 50px; text-align: center; padding: 32px 24px; background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.3); border-radius: 20px;">
-        <h3 style="font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 8px; text-transform: uppercase;">
-          Ayuh Sertai Barisan Atlet TMB Fighters!
-        </h3>
-        <p style="font-size: 14px; color: #a1a1aa; max-width: 600px; margin: 0 auto 20px; line-height: 1.5;">
-          Jadual latihan Isnin &amp; Rabu (9:00 – 11:00 Malam) di TVETMARA Besut. Terbuka kepada semua pelajar TVETMARA Besut dengan yuran berpatutan RM10 sebulan!
-        </p>
-        <a class="button button-red" href="/daftar/">MULA PENDAFTARAN SEKARANG →</a>
-      </div>
     </main>
     ${siteFooter()}
   `;
