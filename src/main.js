@@ -367,15 +367,6 @@ export function daftarPage() {
   app.innerHTML = `
     ${brandHeader('daftar')}
     <main class="page-shell daftar-page-shell">
-      <div class="daftar-page-header">
-        <a class="daftar-back-link" href="/">← Kembali ke Homepage</a>
-        <div class="eyebrow"><span></span> PENDAFTARAN ATLET BAHARU</div>
-        <h1>Borang Pendaftaran TMB Fighters</h1>
-        <p class="daftar-page-sub">
-          Lengkapkan butiran di bawah untuk menyertai Kelab Pencak Silat TVETMARA Besut (Silat Seni &amp; Silat Olahraga). Yuran keahlian RM10 sebulan.
-        </p>
-      </div>
-
       <!-- REGISTRATION FORM -->
       <section class="form-section" id="borang">
         <div class="section-heading">
@@ -1109,7 +1100,6 @@ function loginChoicePage() {
           </span>
           <div class="access-card-text">
             <h2>Atlet</h2>
-            <p class="access-card-notice" style="color: #9ca3af;">Semak kehadiran &amp; yuran bulanan</p>
           </div>
           <a class="button button-red access-link" href="/atlet/login/">LOGIN ATLET <span aria-hidden="true">↗</span></a>
         </article>
