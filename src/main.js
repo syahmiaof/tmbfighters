@@ -844,8 +844,8 @@ export function ajkPage() {
     ${brandHeader('ajk')}
     <main class="ajk-page">
       <header class="ajk-header">
-        <p class="eyebrow">TMB FIGHTERS · CARTA ORGANISASI</p>
-        <h1>Barisan Kepimpinan Kelab Silat</h1>
+        <p class="eyebrow">TMB FIGHTERS · CARTA ORGANISASI 2027</p>
+        <h1>Organisasi Kelab Pencak Silat TVETMARA Besut 2027</h1>
         <p class="ajk-header-sub">
           Kelab Pencak Silat TVETMARA Besut beroperasi di bawah naungan rasmi <strong>Pertubuhan Silat Seni Gayong Malaysia (PSSGM)</strong> 
           dengan kerjasama Exco Sukan &amp; Rekreasi, Majlis Perwakilan Pelajar (MPP) TVETMARA Besut.
@@ -853,36 +853,33 @@ export function ajkPage() {
       </header>
 
       <div class="ajk-tree">
-        <!-- Level 1: Penaung -->
+        <!-- Level 1: Penaung Rasmi -->
         <div class="ajk-level">
-          <span class="ajk-level-title">Penaung Kelab</span>
+          <span class="ajk-level-title">Penaung Rasmi</span>
           <div class="ajk-cards-grid">
             <div class="ajk-card ajk-card-highlight">
-              <span class="ajk-card-role-badge">Penaung</span>
+              <span class="ajk-card-role-badge">Penaung Rasmi</span>
               <h3 class="ajk-card-name">Tuan Zainal Abidin bin Yusof</h3>
               <p class="ajk-card-detail">Timbalan Pengarah (KPHP)</p>
-              <span class="ajk-card-tag">Pengurusan Tertinggi TVETMARA</span>
             </div>
           </div>
         </div>
 
         <div class="ajk-connector-line"></div>
 
-        <!-- Level 2: Guru Penyelaras -->
+        <!-- Level 2: Penasihat Eksekutif -->
         <div class="ajk-level">
-          <span class="ajk-level-title">Guru Penyelaras</span>
+          <span class="ajk-level-title">Penasihat Eksekutif</span>
           <div class="ajk-cards-grid">
             <div class="ajk-card">
-              <span class="ajk-card-role-badge">Guru Penyelaras 1</span>
+              <span class="ajk-card-role-badge">Penasihat Eksekutif 1</span>
               <h3 class="ajk-card-name">Puan Noor Azila binti Saari</h3>
               <p class="ajk-card-detail">Pegawai Kaunseling &amp; Kerjaya</p>
-              <span class="ajk-card-tag">Penyelaras Kelab</span>
             </div>
             <div class="ajk-card">
-              <span class="ajk-card-role-badge">Guru Penyelaras 2</span>
+              <span class="ajk-card-role-badge">Penasihat Eksekutif 2</span>
               <h3 class="ajk-card-name">Encik Muhammad Fadhil bin Kamaruzaman</h3>
               <p class="ajk-card-detail">Pensyarah PPU</p>
-              <span class="ajk-card-tag">Penyelaras Kelab</span>
             </div>
           </div>
         </div>
@@ -894,16 +891,14 @@ export function ajkPage() {
           <span class="ajk-level-title">Kepimpinan Tertinggi Pelajar</span>
           <div class="ajk-cards-grid">
             <div class="ajk-card ajk-card-highlight">
-              <span class="ajk-card-role-badge">Pengerusi &amp; Jurulatih</span>
+              <span class="ajk-card-role-badge">Presiden</span>
               <h3 class="ajk-card-name">Muhammad Syahmi bin Ahmad Omar Faizul</h3>
-              <p class="ajk-card-detail">DFK Sem 3 · Jurulatih Bertauliah PSSGM</p>
-              <span class="ajk-card-tag">Ketua Pasukan / Coach</span>
+              <p class="ajk-card-detail">DFK Sem 4</p>
             </div>
             <div class="ajk-card">
-              <span class="ajk-card-role-badge">Timbalan Pengerusi</span>
+              <span class="ajk-card-role-badge">Naib Presiden</span>
               <h3 class="ajk-card-name">Huud Uqail bin Mohd Yusoff</h3>
-              <p class="ajk-card-detail">DGA Sem 3</p>
-              <span class="ajk-card-tag">Timbalan Ketua Pasukan</span>
+              <p class="ajk-card-detail">DGA Sem 4</p>
             </div>
           </div>
         </div>
@@ -915,43 +910,53 @@ export function ajkPage() {
           <span class="ajk-level-title">Sekretariat &amp; Kewangan</span>
           <div class="ajk-cards-grid">
             <div class="ajk-card">
-              <span class="ajk-card-role-badge">Setiausaha</span>
+              <span class="ajk-card-role-badge">Setiausaha Agung</span>
               <h3 class="ajk-card-name">Muhammad Syafiq Zuhail bin Mohd Sidek</h3>
-              <p class="ajk-card-detail">DFK Sem 3</p>
-              <span class="ajk-card-tag">Pengurusan Rekod &amp; Dokumentasi</span>
+              <p class="ajk-card-detail">DFK Sem 4</p>
             </div>
             <div class="ajk-card">
-              <span class="ajk-card-role-badge">Bendahari</span>
+              <span class="ajk-card-role-badge">Bendahari Kehormat</span>
               <h3 class="ajk-card-name">Aniisah Umairah binti Ibrahim</h3>
-              <p class="ajk-card-detail">DFK Sem 3</p>
-              <span class="ajk-card-tag">Pengurusan Yuran (RM10/bln)</span>
+              <p class="ajk-card-detail">DFK Sem 4</p>
             </div>
           </div>
         </div>
 
         <div class="ajk-connector-line"></div>
 
-        <!-- Level 5: Barisan Exco & AJK Pelaksana -->
+        <!-- Level 5: Ketua Unit -->
         <div class="ajk-level">
-          <span class="ajk-level-title">Barisan Exco &amp; AJK Pelaksana</span>
+          <span class="ajk-level-title">Ketua Unit</span>
           <div class="ajk-cards-grid">
             <div class="ajk-card">
-              <span class="ajk-card-role-badge">AJK Latihan</span>
+              <span class="ajk-card-role-badge">Ketua Unit Latihan dan Teknikal</span>
               <h3 class="ajk-card-name">Mohamad Hafiy bin Ruslan</h3>
-              <p class="ajk-card-detail">ITW Sem 1</p>
-              <span class="ajk-card-tag">Logistik &amp; Gelanggang Silat</span>
+              <p class="ajk-card-detail">ITW Sem 2</p>
             </div>
             <div class="ajk-card">
-              <span class="ajk-card-role-badge">AJK Disiplin &amp; Kebajikan</span>
+              <span class="ajk-card-role-badge">Ketua Unit Hal Ehwal Atlet dan Disiplin</span>
               <h3 class="ajk-card-name">Muhammad Harees El-Ilmi bin Mohamad Faizal</h3>
-              <p class="ajk-card-detail">ITW Sem 1</p>
-              <span class="ajk-card-tag">Disiplin &amp; Kebajikan Atlet</span>
+              <p class="ajk-card-detail">ITW Sem 2</p>
             </div>
             <div class="ajk-card">
-              <span class="ajk-card-role-badge">AJK Media &amp; Publisiti</span>
+              <span class="ajk-card-role-badge">Ketua Unit Media dan Publisiti</span>
               <h3 class="ajk-card-name">Syuhada Adriana binti Yussof</h3>
-              <p class="ajk-card-detail">SLR Sem 1</p>
-              <span class="ajk-card-tag">Publisiti, Hebahan &amp; Media</span>
+              <p class="ajk-card-detail">SLR Sem 2</p>
+            </div>
+            <div class="ajk-card">
+              <span class="ajk-card-role-badge">Ketua Unit Logistik dan Peralatan</span>
+              <h3 class="ajk-card-name">Mukhlis Daniel bin Maizi</h3>
+              <p class="ajk-card-detail">DFK Sem 2</p>
+            </div>
+            <div class="ajk-card">
+              <span class="ajk-card-role-badge">Ketua Unit Program dan Sains Sukan</span>
+              <h3 class="ajk-card-name">Nazmi Zaqwan bin Zainudin</h3>
+              <p class="ajk-card-detail">DFK Sem 4</p>
+            </div>
+            <div class="ajk-card">
+              <span class="ajk-card-role-badge">Ketua Unit IT dan Data</span>
+              <h3 class="ajk-card-name">Putera Nor Syahmi Aqmal bin Mohd Yahaya</h3>
+              <p class="ajk-card-detail">DFK Sem 2</p>
             </div>
           </div>
         </div>
@@ -1146,85 +1151,92 @@ async function adminPage(session) {
           </div>
         </div>
         <div class="filters">
-          <label class="search-field">
-            <span aria-hidden="true">⌕</span>
-            <input id="search" type="search" placeholder="Cari nama, matrik, IC atau program" aria-label="Cari nama, matrik, IC atau program" />
-          </label>
-          <label class="filter-select">
-            <span class="sr-only">Tapis kod kursus</span>
-            <select id="filter-course">
-              <option value="">Semua kod</option>
-              <option value="DFK">DFK</option>
-              <option value="DGA">DGA</option>
-              <option value="ITW">ITW</option>
-              <option value="SLR">SLR</option>
-              <option value="PPU">PPU</option>
-              <option value="DCG">DCG</option>
-            </select>
-          </label>
-          <label class="filter-select">
-            <span class="sr-only">Tapis semester</span>
-            <select id="filter-semester">
-              <option value="">Semua semester</option>
-              <option value="Sem 1">Sem 1</option>
-              <option value="Sem 2">Sem 2</option>
-              <option value="Sem 3">Sem 3</option>
-              <option value="Sem 4">Sem 4</option>
-              <option value="Sem 5">Sem 5</option>
-            </select>
-          </label>
-          <label class="filter-select">
-            <span class="sr-only">Tapis jantina</span>
-            <select id="filter-gender">
-              <option value="">Semua jantina</option>
-              <option>Lelaki</option>
-              <option>Perempuan</option>
-            </select>
-          </label>
-          <label class="filter-select">
-            <span class="sr-only">Tapis pengalaman</span>
-            <select id="filter-experience">
-              <option value="">Semua pengalaman</option>
-              <option>Ada</option>
-              <option>Tiada</option>
-            </select>
-          </label>
-          <label class="filter-select">
-            <span class="sr-only">Tapis kesihatan</span>
-            <select id="filter-health">
-              <option value="">Semua kesihatan</option>
-              <option value="Ada">Ada masalah</option>
-              <option value="Tiada">Tiada masalah</option>
-            </select>
-          </label>
-          <label class="filter-select">
-            <span class="sr-only">Tapis status</span>
-            <select id="filter-status">
-              <option value="">Semua status</option>
-              <option>Diterima</option>
-              <option>Semakan</option>
-            </select>
-          </label>
+          <div class="filters-primary">
+            <label class="search-field">
+              <span aria-hidden="true">⌕</span>
+              <input id="search" type="search" placeholder="Cari nama, matrik, IC, email atau program" aria-label="Cari nama, matrik, IC atau program" />
+            </label>
+            <label class="filter-select">
+              <span class="sr-only">Tapis kod kursus</span>
+              <select id="filter-course">
+                <option value="">Semua kod</option>
+                <option value="DFK">DFK</option>
+                <option value="DGA">DGA</option>
+                <option value="ITW">ITW</option>
+                <option value="SLR">SLR</option>
+                <option value="PPU">PPU</option>
+                <option value="DCG">DCG</option>
+              </select>
+            </label>
+            <label class="filter-select">
+              <span class="sr-only">Tapis status</span>
+              <select id="filter-status">
+                <option value="">Semua status</option>
+                <option>Diterima</option>
+                <option>Semakan</option>
+              </select>
+            </label>
+            <button id="toggle-advanced-filters" class="filter-toggle-btn" type="button" aria-expanded="false" aria-controls="advanced-filters">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6"></line>
+                <line x1="7" y1="12" x2="17" y2="12"></line>
+                <line x1="10" y1="18" x2="14" y2="18"></line>
+              </svg>
+              <span>Tapis lanjut</span>
+              <span id="advanced-filter-count" class="filter-count-badge" hidden>0</span>
+            </button>
+          </div>
+          <div id="advanced-filters" class="filters-advanced" hidden>
+            <label class="filter-select">
+              <span class="sr-only">Tapis semester</span>
+              <select id="filter-semester">
+                <option value="">Semua semester</option>
+                <option value="Sem 1">Sem 1</option>
+                <option value="Sem 2">Sem 2</option>
+                <option value="Sem 3">Sem 3</option>
+                <option value="Sem 4">Sem 4</option>
+                <option value="Sem 5">Sem 5</option>
+              </select>
+            </label>
+            <label class="filter-select">
+              <span class="sr-only">Tapis jantina</span>
+              <select id="filter-gender">
+                <option value="">Semua jantina</option>
+                <option>Lelaki</option>
+                <option>Perempuan</option>
+              </select>
+            </label>
+            <label class="filter-select">
+              <span class="sr-only">Tapis pengalaman</span>
+              <select id="filter-experience">
+                <option value="">Semua pengalaman</option>
+                <option>Ada</option>
+                <option>Tiada</option>
+              </select>
+            </label>
+            <label class="filter-select">
+              <span class="sr-only">Tapis kesihatan</span>
+              <select id="filter-health">
+                <option value="">Semua kesihatan</option>
+                <option value="Ada">Ada masalah</option>
+                <option value="Tiada">Tiada masalah</option>
+              </select>
+            </label>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap table-wrap-minimal">
+          <table class="participants-table-minimal">
             <thead>
               <tr>
                 <th>Peserta</th>
-                <th>No. Matrik</th>
-                <th>No. IC</th>
-                <th>Program</th>
-                <th class="col-email">Email</th>
-                <th>Jantina</th>
-                <th>Pengalaman</th>
-                <th>Kesihatan</th>
-                <th>Telefon / WhatsApp</th>
+                <th>Kontak</th>
+                <th>Catatan</th>
                 <th>Status</th>
-                <th style="text-align: right; min-width: 260px;">Tindakan</th>
+                <th style="text-align: right;">Tindakan</th>
               </tr>
             </thead>
             <tbody id="registration-rows">
-              <tr><td colspan="11" style="text-align:center; padding: 30px;">Memuatkan pangkalan data...</td></tr>
+              <tr><td colspan="5" style="text-align:center; padding: 30px;">Memuatkan pangkalan data...</td></tr>
             </tbody>
           </table>
           <div id="empty-state" class="empty-state" hidden>Tiada rekod sepadan. Cuba ubah carian atau tapisan.</div>
@@ -1291,10 +1303,42 @@ async function adminPage(session) {
   const statusSelect = document.querySelector('#filter-status');
 
   const filterControls = [searchInput, courseSelect, semesterSelect, genderSelect, expSelect, healthSelect, statusSelect];
+  const toggleAdvBtn = document.querySelector('#toggle-advanced-filters');
+  const advPanel = document.querySelector('#advanced-filters');
+  const advCountBadge = document.querySelector('#advanced-filter-count');
+
+  toggleAdvBtn?.addEventListener('click', () => {
+    if (!advPanel) return;
+    const isHidden = advPanel.hasAttribute('hidden');
+    if (isHidden) {
+      advPanel.removeAttribute('hidden');
+      toggleAdvBtn.setAttribute('aria-expanded', 'true');
+      toggleAdvBtn.classList.add('is-open');
+    } else {
+      advPanel.setAttribute('hidden', '');
+      toggleAdvBtn.setAttribute('aria-expanded', 'false');
+      toggleAdvBtn.classList.remove('is-open');
+    }
+  });
+
+  const updateAdvCount = () => {
+    const active = [semesterSelect, genderSelect, expSelect, healthSelect].filter(el => el && el.value).length;
+    if (!advCountBadge) return;
+    if (active > 0) {
+      advCountBadge.textContent = active;
+      advCountBadge.hidden = false;
+    } else {
+      advCountBadge.hidden = true;
+    }
+  };
+
   const tbody = document.querySelector('#registration-rows');
   const dialog = document.querySelector('#participant-dialog');
 
+  const userPlaceholderSvg = `<svg class="avatar-placeholder-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path></svg>`;
+
   const renderTable = () => {
+    updateAdvCount();
     const query = (searchInput?.value || '').trim().toLowerCase();
     const course = (courseSelect?.value || '').trim().toUpperCase();
     const semester = (semesterSelect?.value || '').trim().toLowerCase();
@@ -1344,14 +1388,11 @@ async function adminPage(session) {
     tbody.innerHTML = shown
       .map(row => {
         const matric = row.matric_number || row.member_id || '—';
-        const initials =
-          (row.full_name || 'A')
-            .split(' ')
-            .filter(Boolean)
-            .slice(-1)[0]
-            ?.slice(-2)
-            .toUpperCase() || 'A';
+        const programText = row.program || '—';
         const isDiterima = row.status === 'Diterima';
+        const avatarHtml = row.avatar_url
+          ? `<img class="avatar-img" src="${row.avatar_url}" alt="${row.full_name}" loading="lazy" />`
+          : userPlaceholderSvg;
 
         const hasHealthIssue =
           row.health === 'Ada' ||
@@ -1359,39 +1400,55 @@ async function adminPage(session) {
           (row.healthDetails && row.healthDetails.trim().toLowerCase() !== 'tiada' && row.healthDetails.trim() !== '') ||
           (row.health_issues && row.health_issues.trim().toLowerCase() !== 'tiada' && row.health_issues.trim() !== '');
         const healthDetail = row.health_details || row.healthDetails || row.health_issues || '';
+        const hasExperience = row.experience === 'Ada';
+
+        const notesParts = [];
+        if (hasHealthIssue) {
+          const tip = healthDetail && healthDetail.toLowerCase() !== 'ada' ? healthDetail : 'Ada masalah kesihatan';
+          notesParts.push(`<span class="health-tag has-issue" title="${tip}">Kesihatan</span>`);
+        }
+        if (hasExperience) {
+          notesParts.push(`<span class="experience-tag yes">Pengalaman</span>`);
+        }
+        const notesHtml = notesParts.length
+          ? `<div class="notes-pill-group">${notesParts.join('')}</div>`
+          : `<span class="notes-empty">—</span>`;
 
         return `
         <tr>
-          <td>
+          <td class="cell-participant" data-label="Peserta">
             <button class="participant-link" data-action="view" data-id="${row.id}" type="button">
-              <span class="avatar">${initials}</span>
-              <span><strong>${row.full_name}</strong><small>${matric}</small></span>
+              <span class="avatar avatar-placeholder">${avatarHtml}</span>
+              <span class="participant-meta">
+                <strong>${row.full_name}</strong>
+                <small>${matric} · ${programText}</small>
+              </span>
             </button>
           </td>
-          <td><span style="font-family: monospace; font-weight: 700;">${matric}</span></td>
-          <td><span style="font-family: monospace; color: #bbb;">${row.ic_number || '—'}</span></td>
-          <td>${row.program || '—'}</td>
-          <td class="col-email"><a class="table-email-link" href="mailto:${row.email || ''}" title="${row.email || 'Tiada email'}">${row.email || '—'}</a></td>
-          <td>${row.gender || '—'}</td>
-          <td><span class="experience-tag ${row.experience === 'Ada' ? 'yes' : ''}">${row.experience || '—'}</span></td>
-          <td>
-            ${
-              hasHealthIssue
-                ? `<div class="health-cell">
-                    <span class="health-tag has-issue">Ada</span>
-                    ${healthDetail && healthDetail.toLowerCase() !== 'ada' ? `<small class="health-detail-text" title="${healthDetail}">${healthDetail}</small>` : ''}
-                  </div>`
-                : `<span class="health-tag none">Tiada</span>`
-            }
+          <td class="cell-contact" data-label="Kontak">
+            <div class="contact-compact">
+              <a class="whatsapp-link" href="${whatsappUrl(row.phone)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${row.full_name}">
+                <span aria-hidden="true">◉</span>${row.phone || '—'}
+              </a>
+              ${row.email ? `<a class="table-email-link" href="mailto:${row.email}" title="${row.email}">${row.email}</a>` : ''}
+            </div>
           </td>
-          <td><a class="whatsapp-link" href="${whatsappUrl(row.phone)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${row.full_name}"><span aria-hidden="true">◉</span>${row.phone || '—'}</a></td>
-          <td><span class="status-tag ${isDiterima ? 'accepted' : 'review'}">${row.status || 'Semakan'}</span></td>
-          <td>
+          <td class="cell-notes" data-label="Catatan">${notesHtml}</td>
+          <td class="cell-status" data-label="Status">
+            <span class="status-tag ${isDiterima ? 'accepted' : 'review'}">${row.status || 'Semakan'}</span>
+          </td>
+          <td class="cell-actions" data-label="Tindakan">
             <div class="action-btns-group">
               <button class="action-btn action-btn-status ${isDiterima ? 'is-accepted' : 'is-review'}" data-action="toggle-status" data-id="${row.id}" type="button" title="${isDiterima ? 'Ubah status ke Semakan' : 'Sahkan pendaftaran peserta'}">${isDiterima ? 'Semakan' : 'Sahkan'}</button>
-              <button class="action-btn action-btn-edit" data-action="edit" data-id="${row.id}" type="button" title="Edit maklumat">Edit</button>
-              <button class="action-btn action-btn-view" data-action="view" data-id="${row.id}" type="button" title="Lihat butiran">Lihat</button>
-              <button class="action-btn action-btn-delete" data-action="delete" data-id="${row.id}" type="button" title="Padam rekod">Padam</button>
+              <button class="action-btn action-btn-icon action-btn-view" data-action="view" data-id="${row.id}" type="button" title="Lihat butiran" aria-label="Lihat ${row.full_name}">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+              <button class="action-btn action-btn-icon action-btn-edit" data-action="edit" data-id="${row.id}" type="button" title="Edit maklumat" aria-label="Edit ${row.full_name}">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+              </button>
+              <button class="action-btn action-btn-icon action-btn-delete" data-action="delete" data-id="${row.id}" type="button" title="Padam rekod" aria-label="Padam ${row.full_name}">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg>
+              </button>
             </div>
           </td>
         </tr>

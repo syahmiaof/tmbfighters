@@ -432,28 +432,38 @@ assert(
   'Router in handleRouting() explicitly routes /ajk and /ajk/ to ajkPage()'
 );
 
-// Verify presence of all 10 committee members and designations:
+// Verify presence of all 13 committee members and designations (2027 chart):
 const expectedMembers = [
-  { tier: 1, role: 'Penaung', name: 'Tuan Zainal Abidin bin Yusof', designation: 'Timbalan Pengarah (KPHP)' },
-  { tier: 2, role: 'Guru Penyelaras 1', name: 'Puan Noor Azila binti Saari', designation: 'Pegawai Kaunseling & Kerjaya' },
-  { tier: 2, role: 'Guru Penyelaras 2', name: 'Encik Muhammad Fadhil bin Kamaruzaman', designation: 'Pensyarah PPU' },
-  { tier: 3, role: 'Pengerusi', name: 'Muhammad Syahmi bin Ahmad Omar Faizul', designation: 'DFK Sem 3' },
-  { tier: 3, role: 'Timbalan Pengerusi', name: 'Huud Uqail bin Mohd Yusoff', designation: 'DGA Sem 3' },
-  { tier: 4, role: 'Setiausaha', name: 'Muhammad Syafiq Zuhail bin Mohd Sidek', designation: 'DFK Sem 3' },
-  { tier: 4, role: 'Bendahari', name: 'Aniisah Umairah binti Ibrahim', designation: 'DFK Sem 3' },
-  { tier: 5, role: 'AJK Latihan', name: 'Mohamad Hafiy bin Ruslan', designation: 'ITW Sem 1' },
-  { tier: 5, role: 'AJK Disiplin & Kebajikan', name: 'Muhammad Harees El-Ilmi bin Mohamad Faizal', designation: 'ITW Sem 1' },
-  { tier: 5, role: 'AJK Media & Publisiti', name: 'Syuhada Adriana binti Yussof', designation: 'SLR Sem 1' }
+  { tier: 1, role: 'Penaung Rasmi', name: 'Tuan Zainal Abidin bin Yusof', designation: 'Timbalan Pengarah (KPHP)' },
+  { tier: 2, role: 'Penasihat Eksekutif 1', name: 'Puan Noor Azila binti Saari', designation: 'Pegawai Kaunseling & Kerjaya' },
+  { tier: 2, role: 'Penasihat Eksekutif 2', name: 'Encik Muhammad Fadhil bin Kamaruzaman', designation: 'Pensyarah PPU' },
+  { tier: 3, role: 'Presiden', name: 'Muhammad Syahmi bin Ahmad Omar Faizul', designation: 'DFK Sem 4' },
+  { tier: 3, role: 'Naib Presiden', name: 'Huud Uqail bin Mohd Yusoff', designation: 'DGA Sem 4' },
+  { tier: 4, role: 'Setiausaha Agung', name: 'Muhammad Syafiq Zuhail bin Mohd Sidek', designation: 'DFK Sem 4' },
+  { tier: 4, role: 'Bendahari Kehormat', name: 'Aniisah Umairah binti Ibrahim', designation: 'DFK Sem 4' },
+  { tier: 5, role: 'Ketua Unit Latihan dan Teknikal', name: 'Mohamad Hafiy bin Ruslan', designation: 'ITW Sem 2' },
+  { tier: 5, role: 'Ketua Unit Hal Ehwal Atlet dan Disiplin', name: 'Muhammad Harees El-Ilmi bin Mohamad Faizal', designation: 'ITW Sem 2' },
+  { tier: 5, role: 'Ketua Unit Media dan Publisiti', name: 'Syuhada Adriana binti Yussof', designation: 'SLR Sem 2' },
+  { tier: 5, role: 'Ketua Unit Logistik dan Peralatan', name: 'Mukhlis Daniel bin Maizi', designation: 'DFK Sem 2' },
+  { tier: 5, role: 'Ketua Unit Program dan Sains Sukan', name: 'Nazmi Zaqwan bin Zainudin', designation: 'DFK Sem 4' },
+  { tier: 5, role: 'Ketua Unit IT dan Data', name: 'Putera Nor Syahmi Aqmal bin Mohd Yahaya', designation: 'DFK Sem 2' }
 ];
 
 for (const m of expectedMembers) {
   const namePresent = mainJsSource.includes(m.name);
+  const rolePresent = mainJsSource.includes(m.role);
   const designationPresent = mainJsSource.includes(m.designation.replace('&', '&amp;')) || mainJsSource.includes(m.designation);
   assert(
-    namePresent && designationPresent,
+    namePresent && rolePresent && designationPresent,
     `Tier ${m.tier} [${m.role}]: ${m.name} (${m.designation}) present in organizational chart`
   );
 }
+
+// Verify task/duty tags were removed from AJK cards as requested
+assert(
+  !mainJsSource.includes('ajk-card-tag'),
+  'AJK cards contain no task/duty description tags (role title only)'
+);
 
 // Verify 5-tier connector lines
 const connectorCount = (mainJsSource.match(/ajk-connector-line/g) || []).length;
