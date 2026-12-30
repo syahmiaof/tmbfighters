@@ -2274,11 +2274,17 @@ function openDeleteModal(member, dialog, onUpdate) {
 function openDetails(row, dialog, onUpdate) {
   const matric = row.matric_number || row.member_id || '—';
   const detail = document.querySelector('#participant-detail');
+  const avatarHtml = row.avatar_url
+    ? `<img class="dialog-avatar-img" src="${row.avatar_url}" alt="${row.full_name}" />`
+    : `<svg class="dialog-avatar-placeholder" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path></svg>`;
   detail.innerHTML = `
-    <div class="dialog-head">
-      <div>
-        <p class="eyebrow">REKOD ATLET · ${matric}</p>
-        <h2>${row.full_name}</h2>
+    <div class="dialog-head dialog-head-profile">
+      <div class="dialog-profile-row">
+        <div class="dialog-avatar" aria-hidden="true">${avatarHtml}</div>
+        <div>
+          <p class="eyebrow">REKOD ATLET · ${matric}</p>
+          <h2>${row.full_name}</h2>
+        </div>
       </div>
       <button class="dialog-close" data-close type="button" aria-label="Tutup butiran">×</button>
     </div>
