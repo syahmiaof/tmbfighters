@@ -55,6 +55,7 @@ export function brandHeader(activePage = 'home') {
     </a>
     <nav aria-label="Navigasi utama">
       <a class="nav-link ${activePage === 'home' ? 'active' : ''}" href="/">Homepage</a>
+      <a class="nav-link ${activePage === 'daftar' ? 'active' : ''}" href="/daftar/">Daftar</a>
       <a class="nav-link ${activePage === 'ajk' ? 'active' : ''}" href="/ajk/">AJK</a>
       <a class="nav-link ${activePage === 'login' ? 'active' : ''}" href="/login/">Login</a>
     </nav>
@@ -103,8 +104,11 @@ export async function registrationPage() {
               <span>Pertubuhan Silat Seni Gayong Malaysia</span>
               <span>Sasaran 30 peserta (Pendaftaran Terbuka)</span>
             </div>
-            <p class="intro">Disini tempat untuk kita bina disiplin dan asah keberanian. Isi borang di bawah untuk bersama TMB Fighters.</p>
-            <a class="button button-red hero-cta" href="#borang">MULA PENDAFTARAN <span aria-hidden="true">↓</span></a>
+            <p class="intro">Disini tempat untuk kita bina disiplin dan asah keberanian. Sertai barisan atlet rasmi TMB Fighters hari ini.</p>
+            <div class="hero-cta-row">
+              <a class="button button-red hero-cta" href="/daftar/">MULA PENDAFTARAN <span aria-hidden="true">→</span></a>
+              <a class="outline-link hero-secondary-cta" href="#senarai-peserta">Semak Senarai Atlet</a>
+            </div>
           </div>
 
           <aside class="hero-contact-card" id="hubungi-kami">
@@ -175,6 +179,185 @@ export async function registrationPage() {
         </div>
         <div class="hero-mark" aria-hidden="true">TMB<br /><span>FIGHT</span></div>
       </section>
+
+      <!-- KATEGORI SILAT SHOWCASE (SILAT OLAHRAGA & SILAT SENI) -->
+      <section class="discipline-section" id="kategori-silat" aria-labelledby="kategori-heading">
+        <div class="section-heading minimal-heading">
+          <div>
+            <div class="eyebrow">DISIPLIN &amp; KATEGORI</div>
+            <h2 id="kategori-heading">Dua Cabang Utama TMB Fighters</h2>
+          </div>
+          <a class="outline-link" href="/daftar/">Daftar Atlet →</a>
+        </div>
+        <div class="discipline-grid">
+          <article class="discipline-card">
+            <div class="discipline-media">
+              <img src="/silat-olahraga.webp" alt="Model Atlet Silat Olahraga TMB Fighters" width="1000" height="562" loading="lazy" />
+              <span class="discipline-badge">TEMPUR GELANGGANG</span>
+            </div>
+            <div class="discipline-body">
+              <h3>Silat Olahraga</h3>
+              <p>Pertandingan tempur rasmi yang mengasah ketangkasan, teknik sepakan, tangkisan, serta ketahanan mental dan fizikal di gelanggang.</p>
+              <a class="discipline-link" href="/daftar/">Sertai Silat Olahraga <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="discipline-card">
+            <div class="discipline-media">
+              <img src="/silat-seni.webp" alt="Model Atlet Silat Seni TMB Fighters" width="1000" height="562" loading="lazy" />
+              <span class="discipline-badge">WARISAN &amp; JURUS</span>
+            </div>
+            <div class="discipline-body">
+              <h3>Silat Seni</h3>
+              <p>Seni bela diri Melayu berteraskan kehalusan bunga, ketepatan jurus, disiplin pernafasan, dan warisan Pertubuhan Silat Seni Gayong Malaysia.</p>
+              <a class="discipline-link" href="/daftar/">Sertai Silat Seni <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- POSTER RASMI AYUH SERTAI KAMI & CTA PENDAFTARAN -->
+      <section class="poster-cta-section" id="poster-rasmi" aria-labelledby="poster-heading">
+        <div class="poster-cta-grid">
+          <figure class="poster-frame">
+            <img src="/poster-ayuh-sertai.webp" alt="Poster Rasmi Ayuh Sertai Kami — Kelab Pencak Silat TVETMARA Besut (TMB Fighters)" width="864" height="1152" loading="lazy" />
+          </figure>
+          <div class="poster-cta-content">
+            <div class="eyebrow"><span></span> PENGAMBILAN AHLI BAHARU</div>
+            <h2 id="poster-heading">Ayuh Sertai Barisan Atlet TMB Fighters</h2>
+            <p class="poster-cta-lead">
+              Tiada pengalaman silat? Tiada masalah. Latihan dibimbing secara sistematik dari asas hingga ke peringkat kejohanan oleh jurulatih bertauliah.
+            </p>
+            <ul class="poster-highlights">
+              <li>
+                <span class="hl-label">Jadual Latihan</span>
+                <strong>Isnin &amp; Rabu · 9:00 – 11:00 Malam</strong>
+              </li>
+              <li>
+                <span class="hl-label">Yuran Keahlian</span>
+                <strong>RM10 Sebulan · Terbuka Semua Pelajar</strong>
+              </li>
+              <li>
+                <span class="hl-label">Naungan Rasmi</span>
+                <strong>Pertubuhan Silat Seni Gayong Malaysia (PSSGM)</strong>
+              </li>
+            </ul>
+            <div class="poster-cta-actions">
+              <a class="button button-red" href="/daftar/">ISI BORANG PENDAFTARAN <span aria-hidden="true">→</span></a>
+              <a class="outline-link" href="/ajk/">Lihat Carta AJK</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLIC REGISTRATION TRACKER SECTION -->
+      <section class="tracker-section" id="senarai-peserta">
+        <div class="tracker-header">
+          <div>
+            <div class="eyebrow"><span></span> SEMAKAN PENDAFTARAN AWAM</div>
+            <h2>SENARAI ATLET TELAH MENDAFTAR</h2>
+            <p class="tracker-subtitle">Pelajar yang telah submit borang boleh semak status pendaftaran di bawah. Hanya nama, program &amp; semester dipaparkan demi privasi data.</p>
+          </div>
+          <div class="tracker-badge">
+            <span class="badge-dot"></span>
+            <span id="tracker-count-badge">Memuatkan...</span>
+          </div>
+        </div>
+        <div class="tracker-search-bar">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="tracker-search-input" type="search" placeholder="Cari nama anda atau program (cth: Amirul, DFK, SLR, ITW)..." aria-label="Cari nama atau program" />
+        </div>
+        <div class="tracker-table-wrap">
+          <table class="tracker-table">
+            <thead>
+              <tr>
+                <th style="width: 48px;">No.</th>
+                <th>Nama Atlet</th>
+                <th>Program &amp; Semester</th>
+                <th>Tarikh Daftar</th>
+                <th style="text-align: right;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-table-body">
+              <tr><td colspan="5" style="text-align:center; padding: 24px; color: #888;">Memuatkan senarai peserta...</td></tr>
+            </tbody>
+          </table>
+          <div id="tracker-empty" class="tracker-empty" hidden>
+            Tiada nama sepadan dijumpai. Pastikan ejaan nama atau program betul.
+          </div>
+        </div>
+        <div class="tracker-footer">
+          <span id="tracker-visible-note">Memuatkan rekod...</span>
+          <a class="tracker-register-link" href="/daftar/">Belum mendaftar? Isi borang sekarang →</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- LIVE SOCIAL PROOF TOAST POPUP (BOTTOM-LEFT) -->
+    <div id="live-toast-container" class="live-toast-container" aria-live="polite">
+      <div class="live-toast-card">
+        <div class="live-toast-icon-wrap" aria-hidden="true">
+          <span class="live-toast-pulse"></span>
+          <span class="live-toast-emoji">🥋</span>
+        </div>
+        <div class="live-toast-body">
+          <div class="live-toast-header">
+            <span class="live-toast-tag">PENDAFTARAN BAHARU</span>
+            <span class="live-toast-time" id="toast-time">Baru sahaja</span>
+          </div>
+          <p class="live-toast-message">
+            🎉 <strong id="toast-name"></strong> (<span id="toast-prog"></span>) telah mendaftar sebagai ahli!
+          </p>
+        </div>
+        <button class="live-toast-close" id="toast-close" type="button" aria-label="Tutup notifikasi">×</button>
+      </div>
+    </div>
+
+    ${siteFooter()}
+  `;
+
+  setupTypewriter();
+
+  // Asynchronously query safe public view from Supabase
+  try {
+    const { members, error } = await getPublicRegisteredMembers();
+    const publicList =
+      !error && Array.isArray(members)
+        ? members.map(m => ({
+            id: m.id,
+            name: m.full_name,
+            program: m.program,
+            registeredAt: m.created_at || null,
+            status: m.status || 'Semakan',
+          }))
+        : [];
+
+    setupTracker(publicList);
+    startLiveToast(publicList);
+  } catch (err) {
+    console.warn('Error loading tracker from database:', err);
+    setupTracker([]);
+  }
+}
+
+// ==========================================
+// VIEW 1B: DEDICATED REGISTRATION PAGE ('/daftar/')
+// ==========================================
+export function daftarPage() {
+  stopLiveToast();
+  if (typewriterTimer) clearTimeout(typewriterTimer);
+  window.scrollTo(0, 0);
+
+  app.innerHTML = `
+    ${brandHeader('daftar')}
+    <main class="page-shell daftar-page-shell">
+      <div class="daftar-page-header">
+        <a class="daftar-back-link" href="/">← Kembali ke Homepage</a>
+        <div class="eyebrow"><span></span> PENDAFTARAN ATLET BAHARU</div>
+        <h1>Borang Pendaftaran TMB Fighters</h1>
+        <p class="daftar-page-sub">
+          Lengkapkan butiran di bawah untuk menyertai Kelab Pencak Silat TVETMARA Besut (Silat Seni &amp; Silat Olahraga). Yuran keahlian RM10 sebulan.
+        </p>
+      </div>
 
       <!-- REGISTRATION FORM -->
       <section class="form-section" id="borang">
@@ -272,96 +455,11 @@ export async function registrationPage() {
           </div>
         </form>
       </section>
-
-      <!-- PUBLIC REGISTRATION TRACKER SECTION -->
-      <section class="tracker-section" id="senarai-peserta">
-        <div class="tracker-header">
-          <div>
-            <div class="eyebrow"><span></span> SEMAKAN PENDAFTARAN AWAM</div>
-            <h2>SENARAI ATLET TELAH MENDAFTAR</h2>
-            <p class="tracker-subtitle">Pelajar yang telah submit borang boleh semak status pendaftaran di bawah. Hanya nama, program &amp; semester dipaparkan demi privasi data.</p>
-          </div>
-          <div class="tracker-badge">
-            <span class="badge-dot"></span>
-            <span id="tracker-count-badge">Memuatkan...</span>
-          </div>
-        </div>
-        <div class="tracker-search-bar">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="tracker-search-input" type="search" placeholder="Cari nama anda atau program (cth: Amirul, DFK, SLR, ITW)..." aria-label="Cari nama atau program" />
-        </div>
-        <div class="tracker-table-wrap">
-          <table class="tracker-table">
-            <thead>
-              <tr>
-                <th style="width: 48px;">No.</th>
-                <th>Nama Atlet</th>
-                <th>Program &amp; Semester</th>
-                <th>Tarikh Daftar</th>
-                <th style="text-align: right;">Status</th>
-              </tr>
-            </thead>
-            <tbody id="tracker-table-body">
-              <tr><td colspan="5" style="text-align:center; padding: 24px; color: #888;">Memuatkan senarai peserta...</td></tr>
-            </tbody>
-          </table>
-          <div id="tracker-empty" class="tracker-empty" hidden>
-            Tiada nama sepadan dijumpai. Pastikan ejaan nama atau program betul.
-          </div>
-        </div>
-        <div class="tracker-footer">
-          <span id="tracker-visible-note">Memuatkan rekod...</span>
-          <a class="tracker-register-link" href="#borang">Belum mendaftar? Isi borang sekarang ↑</a>
-        </div>
-      </section>
     </main>
-
-    <!-- LIVE SOCIAL PROOF TOAST POPUP (BOTTOM-LEFT) -->
-    <div id="live-toast-container" class="live-toast-container" aria-live="polite">
-      <div class="live-toast-card">
-        <div class="live-toast-icon-wrap" aria-hidden="true">
-          <span class="live-toast-pulse"></span>
-          <span class="live-toast-emoji">🥋</span>
-        </div>
-        <div class="live-toast-body">
-          <div class="live-toast-header">
-            <span class="live-toast-tag">PENDAFTARAN BAHARU</span>
-            <span class="live-toast-time" id="toast-time">Baru sahaja</span>
-          </div>
-          <p class="live-toast-message">
-            🎉 <strong id="toast-name"></strong> (<span id="toast-prog"></span>) telah mendaftar sebagai ahli!
-          </p>
-        </div>
-        <button class="live-toast-close" id="toast-close" type="button" aria-label="Tutup notifikasi">×</button>
-      </div>
-    </div>
-
     ${siteFooter()}
   `;
 
   setupForm();
-  setupTypewriter();
-
-  // Asynchronously query safe public view from Supabase
-  try {
-    const { members, error } = await getPublicRegisteredMembers();
-    const publicList =
-      !error && Array.isArray(members)
-        ? members.map(m => ({
-            id: m.id,
-            name: m.full_name,
-            program: m.program,
-            registeredAt: m.created_at || null,
-            status: m.status || 'Semakan',
-          }))
-        : [];
-
-    setupTracker(publicList);
-    startLiveToast(publicList);
-  } catch (err) {
-    console.warn('Error loading tracker from database:', err);
-    setupTracker([]);
-  }
 }
 
 export function formatMalayDate(rawDate) {
@@ -970,7 +1068,7 @@ export function ajkPage() {
         <p style="font-size: 14px; color: #a1a1aa; max-width: 600px; margin: 0 auto 20px; line-height: 1.5;">
           Jadual latihan Isnin &amp; Rabu (9:00 – 11:00 Malam) bermula semester depan. Terbuka kepada semua pelajar TVETMARA Besut dengan yuran berpatutan RM10 sebulan!
         </p>
-        <a class="button button-red" href="/#borang">MULA PENDAFTARAN SEKARANG →</a>
+        <a class="button button-red" href="/daftar/">MULA PENDAFTARAN SEKARANG →</a>
       </div>
     </main>
     ${siteFooter()}
@@ -2153,10 +2251,15 @@ export async function handleRouting() {
     } else {
       athleteAccountPage(session.user);
     }
+  } else if (currentPath === '/daftar' || currentPath === '/daftar/' || currentPath.startsWith('/daftar/')) {
+    daftarPage();
   } else if (currentPath === '/ajk' || currentPath === '/ajk/' || currentPath.startsWith('/ajk/')) {
     ajkPage();
   } else if (currentPath === '/login' || currentPath.startsWith('/login/')) {
     loginChoicePage();
+  } else if (window.location.hash === '#borang') {
+    history.replaceState(null, '', '/daftar/');
+    daftarPage();
   } else {
     registrationPage();
   }
