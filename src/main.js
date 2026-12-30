@@ -1378,7 +1378,7 @@ async function adminPage(session) {
               <select id="fee-status-filter">
                 <option value="">Semua status</option>
                 <option value="Selesai">Sudah Bayar</option>
-                <option value="Belum Bayar">Belum Bayar</option>
+                <option value="Belum bayar">Belum bayar</option>
               </select>
             </label>
           </div>
@@ -1798,7 +1798,7 @@ async function adminPage(session) {
       const matchesStatus =
         !statusFilter ||
         (statusFilter === 'Selesai' && isPaid) ||
-        (statusFilter === 'Belum Bayar' && !isPaid);
+        (statusFilter.toLowerCase() === 'belum bayar' && !isPaid);
       return matchesQ && matchesStatus;
     });
 
@@ -1839,7 +1839,7 @@ async function adminPage(session) {
                 class="action-btn ${isPaid ? 'action-btn-delete' : 'action-btn-status is-review'}"
                 data-fee-toggle="${m.id}"
                 data-fee-matric="${matric}"
-                data-fee-next="${isPaid ? 'Belum Bayar' : 'Selesai'}"
+                data-fee-next="${isPaid ? 'Belum bayar' : 'Selesai'}"
                 type="button"
               >
                 ${isPaid ? 'Batal Bayar' : '✓ Tanda Bayar'}
