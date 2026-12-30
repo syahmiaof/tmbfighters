@@ -1720,25 +1720,39 @@ select option {
 /* FOOTER */
 .site-footer {
   width: 100%;
-  min-height: 76px;
+  min-height: 72px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   margin: 0;
-  padding: 18px 20px;
+  padding: 16px 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(8, 10, 14, 0.85);
   backdrop-filter: blur(16px);
   color: #8f8d8b;
 }
+.footer-inner {
+  width: 100%;
+  max-width: 1360px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
 .footer-links {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 10px;
   flex-wrap: wrap;
+}
+.footer-credit {
+  justify-self: center;
+  text-align: center;
+  white-space: nowrap;
+}
+.footer-spacer {
+  min-width: 140px;
 }
 .footer-social-link {
   display: inline-flex;
@@ -1752,6 +1766,7 @@ select option {
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
   transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 .footer-social-link:hover {
@@ -1759,13 +1774,27 @@ select option {
   background: rgba(237, 28, 43, 0.12);
   color: #fff;
 }
-.footer-sep {
-  color: #52525b;
-  font-size: 12px;
-}
 .site-footer p { margin: 0; font-size: 11px; letter-spacing: .02em; }
 .site-footer a { color: #d0cecb; text-decoration: none; font-weight: 700; }
 .site-footer a:hover { color: #fff; }
+
+@media (max-width: 960px) {
+  .site-footer {
+    padding: 20px 18px 82px;
+  }
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .footer-links {
+    justify-content: center;
+  }
+  .footer-spacer {
+    display: none;
+  }
+}
 
 /* =========================================================
    RESPONSIVE DESIGN (INCLUDING MOBILE CONTACT PLACEMENT FIX)
