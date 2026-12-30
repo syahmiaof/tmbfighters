@@ -291,20 +291,11 @@ export async function ahliPage() {
   app.innerHTML = `
     ${brandHeader('ahli')}
     <main class="page-shell daftar-page-shell">
-      <div class="daftar-page-header">
-        <a class="daftar-back-link" href="/">← Kembali ke Homepage</a>
-        <div class="eyebrow"><span></span> TMB FIGHTERS · AHLI BERDAFTAR</div>
-        <h1>Senarai Ahli TMB Fighters</h1>
-        <p class="daftar-page-sub">
-          Semak status pendaftaran atlet Kelab Pencak Silat TVETMARA Besut. Hanya nama, program &amp; semester dipaparkan demi privasi data.
-        </p>
-      </div>
-
       <section class="tracker-section" id="senarai-peserta" style="margin-top: 0;">
         <div class="tracker-header">
           <div>
-            <div class="eyebrow"><span></span> SEMAKAN PENDAFTARAN AWAM</div>
-            <h2>SENARAI ATLET TELAH MENDAFTAR</h2>
+            <div class="eyebrow"><span></span> TMB FIGHTERS</div>
+            <h1 style="margin: 6px 0 0; font: 800 clamp(28px, 3.6vw, 40px)/1.02 var(--display); color: #fff; text-transform: uppercase;">Senarai Ahli</h1>
           </div>
           <div class="tracker-badge">
             <span class="badge-dot"></span>
